@@ -1,11 +1,5 @@
-2018-9-28号 
+# Day Day Up
 
-**spring 的重试机制**
-```java
-<dependency>
-    <groupId>org.springframework.retry</groupId>
-    <artifactId>spring-retry</artifactId>
-    <version>1.1.2.RELEASE</version>
-</dependency>
-
-```
+|知识点|更新日期|
+|:---:|:---:|
+|[spring的重试机制](spring的重试机制)|2018-09-28|
