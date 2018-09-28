@@ -20,7 +20,9 @@ public <T> T createNetConnect(final Class<T> class){
 }
 
 }
+```
 ### OkHttpClient 需要请求的地址的url接口，以及定义的反参类型
+```java
 //url 接口
 public interface HttpApi{
 
@@ -30,8 +32,9 @@ public interface HttpApi{
    @POST(value = "/net/test/post")
     Call<Map<String, Object>> getUrlInformationPost();
 }
-
+```
 ### 初始化,以及调试测试
+```java
 public class test{
     @Autowired
     private CallApi call;
@@ -52,7 +55,5 @@ public class test{
      Map<String, Object> body=call.execute().body();
     }
 }
-
-
 
 ```
