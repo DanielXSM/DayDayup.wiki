@@ -1,4 +1,5 @@
 ## 代码示例
+### OkHttpClient 的简单配置
 ```java
 @Component
 public class CallApi{
@@ -19,6 +20,7 @@ public <T> T createNetConnect(final Class<T> class){
 }
 
 }
+### OkHttpClient 需要请求的地址的url接口，以及定义的反参类型
 //url 接口
 public interface HttpApi{
 
@@ -29,7 +31,7 @@ public interface HttpApi{
     Call<Map<String, Object>> getUrlInformationPost();
 }
 
-//消费
+### 初始化,以及调试测试
 public class test{
     @Autowired
     private CallApi call;
