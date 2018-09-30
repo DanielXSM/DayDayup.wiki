@@ -1,5 +1,7 @@
+
 ## 代码示例
 ### OkHttpClient 的简单配置
+## 一，Retrofit 的使用
 ```java
 @Component
 public class CallApi{
@@ -56,4 +58,71 @@ public class test{
     }
 }
 
+``` 
+
+## get请求的使用方法
+
+### 1，get的同步请求
+```java
+public void getDatasync(){
+    new Thread(new Runnable() {
+        @Override
+        public void run() {
+            try {
+                OkHttpClient client = new OkHttpClient();//创建OkHttpClient对象
+                Request request = new Request.Builder()
+                        .url("http://www.baidu.com")//请求接口。如果需要传参拼接到接口后面。
+                        .build();//创建Request 对象
+                Response response = null;
+                response = client.newCall(request).execute();//得到Response 对象
+                if (response.isSuccessful()) {
+                Log.d("kwwl","response.code()=="+response.code());
+                Log.d("kwwl","response.message()=="+response.message());
+                Log.d("kwwl","res=="+response.body().string());
+                //此时的代码执行在子线程，修改UI的操作请使用handler跳转到UI线程。
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }).start();
+}
+
 ```
+### 2，get的异步请求
+```java
+private void getDataAsync() {
+    OkHttpClient client = new OkHttpClient();
+    Request request = new Request.Builder()
+            .url("http://www.baidu.com")
+            .build();
+    client.newCall(request).enqueue(new Callback() {
+        @Override
+        public void onFailure(Call call, IOException e) {
+        }
+        @Override
+        public void onResponse(Call call, Response response) throws IOException {
+            if(response.isSuccessful()){//回调的方法执行在子线程。
+                Log.d("kwwl","获取数据成功了");
+                Log.d("kwwl","response.code()=="+response.code());
+                Log.d("kwwl","response.body().string()=="+response.body().string());
+            }
+        }
+    });
+}
+
+```
+## 三，post请求的使用方法
+```java
+private void postDataWithParame() {
+    OkHttpClient client = new OkHttpClient();//创建OkHttpClient对象。
+    FormBody.Builder formBody = new FormBody.Builder();//创建表单请求体
+    formBody.add("username","zhangsan");//传递键值对参数
+    Request request = new Request.Builder()//创建Request 对象。
+            .url("http://www.baidu.com")
+            .post(formBody.build())//传递请求体
+            .build();
+    client.newCall(request).enqueue(new Callback() {。。。});//回调方法的使用与get异步请求相同，此时略。
+}
+```
+
