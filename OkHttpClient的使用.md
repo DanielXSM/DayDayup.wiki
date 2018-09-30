@@ -125,4 +125,105 @@ private void postDataWithParame() {
     client.newCall(request).enqueue(new Callback() {。。。});//回调方法的使用与get异步请求相同，此时略。
 }
 ```
+## 2，使用RequestBody传递Json或File对象
+### 上传json对象使用示例如下：
+```java
+OkHttpClient client = new OkHttpClient();//创建OkHttpClient对象。
+MediaType JSON = MediaType.parse("application/json; charset=utf-8");//数据类型为json格式，
+String jsonStr = "{\"username\":\"lisi\",\"nickname\":\"李四\"}";//json数据.
+RequestBody body = RequestBody.create(JSON, josnStr);
+Request request = new Request.Builder()
+        .url("http://www.baidu.com")
+        .post(body)
+        .build();
+client.newCall(request).enqueue(new Callback() {。。。});//此处省略回调方法。
 
+```
+###  上传File对象使用示例如下：
+
+```java
+OkHttpClient client = new OkHttpClient();//创建OkHttpClient对象。
+MediaType fileType = MediaType.parse("File/*");//数据类型为json格式，
+File file = new File("path");//file对象.
+RequestBody body = RequestBody.create(fileType , file );
+Request request = new Request.Builder()
+        .url("http://www.baidu.com")
+        .post(body)
+        .build();
+client.newCall(request).enqueue(new Callback() {。。。});//此处省略回调方法。
+
+```
+## 3，使用MultipartBody同时传递键值对参数和File对象
+```java
+OkHttpClient client = new OkHttpClient();
+MultipartBody multipartBody =new MultipartBody.Builder()
+        .setType(MultipartBody.FORM)
+        .addFormDataPart("groupId",""+groupId)//添加键值对参数
+        .addFormDataPart("title","title")
+        .addFormDataPart("file",file.getName(),RequestBody.create(MediaType.parse("file/*"), file))//添加文件
+        .build();
+final Request request = new Request.Builder()
+        .url(URLContant.CHAT_ROOM_SUBJECT_IMAGE)
+        .post(multipartBody)
+        .build();
+client.newCall(request).enqueue(new Callback() {。。。});
+
+```
+## 4，自定义RequestBody实现流的上传
+```java
+RequestBody body = new RequestBody() {
+    @Override
+    public MediaType contentType() {
+        return null;
+    }
+
+    @Override
+    public void writeTo(BufferedSink sink) throws IOException {//重写writeTo方法
+        FileInputStream fio= new FileInputStream(new File("fileName"));
+        byte[] buffer = new byte[1024*8];
+        if(fio.read(buffer) != -1){
+             sink.write(buffer);
+        }
+    }
+};
+
+ OkHttpClient client = new OkHttpClient();//创建OkHttpClient对象。
+Request request = new Request.Builder()
+        .url("http://www.baidu.com")
+        .post(body)
+        .build();
+client.newCall(request).enqueue(new Callback() {。。。});
+
+```
+## 五，设置请求头
+```java
+Request request = new Request.Builder()
+                .url("http://www.baidu.com")
+                .header("User-Agent", "OkHttp Headers.java")
+                .addHeader("token", "myToken")
+                .build();
+
+```
+## 六，下载文件
+
+```java
+try{
+    InputStream  is = response.body().byteStream();//从服务器得到输入流对象
+    long sum = 0;
+    File dir = new File(mDestFileDir);
+    if (!dir.exists()){
+        dir.mkdirs();
+    }
+    File file = new File(dir, mdestFileName);//根据目录和文件名得到file对象
+    FileOutputStream  fos = new FileOutputStream(file);
+    byte[] buf = new byte[1024*8];
+    int len = 0;
+    while ((len = is.read(buf)) != -1){
+        fos.write(buf, 0, len);
+    }
+    fos.flush();
+    return file;
+
+}
+
+```
