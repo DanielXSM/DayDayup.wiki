@@ -13,3 +13,50 @@
 ### 2.实现Runnable接口，并重写该接口的run()方法，该run()方法同样是线程执行体，创建Runnable实现类的实例，并以此实例作为Thread类的target来创建Thread对象，该Thread对象才是真正的线程对象。 
 ### 3.使用Callable和Future接口创建线程。具体是创建Callable接口的实现类，并实现clall()方法。并使用FutureTask类来包装Callable实现类的对象，且以此FutureTask对象作为Thread对象的target来创建线程。
 
+``` java
+
+class MyCallable implements Callable<Integer> {
+32     private int i = 0;
+33 
+34     // 与run()方法不同的是，call()方法具有返回值
+35     @Override
+36     public Integer call() {
+37         int sum = 0;
+38         for (; i < 100; i++) {
+39             System.out.println(Thread.currentThread().getName() + " " + i);
+40             sum += i;
+41         }
+42         return sum;
+43     }
+44 
+45 }
+
+
+
+ Callable<Integer> myCallable = new MyCallable();    // 创建MyCallable对象
+ FutureTask<Integer> ft = new FutureTask<Integer>(myCallable); //使用FutureTask来包装MyCallable对象
+for (int i = 0; i < 100; i++) {
+ 9             System.out.println(Thread.currentThread().getName() + " " + i);
+10             if (i == 30) {
+11                 Thread thread = new Thread(ft);   //FutureTask对象作为Thread对象的target创建新的线程
+12                 thread.start();                      //线程进入到就绪状态
+13             }
+14         }
+15 
+16         System.out.println("主线程for循环执行完毕..");
+17         
+18         try {
+19             int sum = ft.get();            //取得新创建的新线程中的call()方法返回的结果
+20             System.out.println("sum = " + sum);
+21         } catch (InterruptedException e) {
+22             e.printStackTrace();
+23         } catch (ExecutionException e) {
+24             e.printStackTrace();
+25         }
+26 
+27     }
+28 }
+
+
+
+```
