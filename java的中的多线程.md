@@ -7,3 +7,9 @@
   * 1.等待阻塞：运行状态中的线程执行wait()方法，使本线程进入到等待阻塞状态； 
   * 2.同步阻塞 -- 线程在获取synchronized同步锁失败(因为锁被其它线程所占用)，它会进入同步阻塞状态； 
   * 3.其他阻塞 -- 通过调用线程的sleep()或join()或发出了I/O请求时，线程会进入到阻塞状态。当sleep()状态超时、join()等待线程终止或者超 时、或者I/O处理完毕时，线程重新转入就绪状态。 
+* 死亡状态（Dead）：线程执行完了或者因异常退出了run()方法，该线程结束生命周期。
+##  二. Java多线程的创建及启动 
+### 1.继承Thread类，重写该类的run()方法。 
+### 2.实现Runnable接口，并重写该接口的run()方法，该run()方法同样是线程执行体，创建Runnable实现类的实例，并以此实例作为Thread类的target来创建Thread对象，该Thread对象才是真正的线程对象。 
+### 3.使用Callable和Future接口创建线程。具体是创建Callable接口的实现类，并实现clall()方法。并使用FutureTask类来包装Callable实现类的对象，且以此FutureTask对象作为Thread对象的target来创建线程。
+
