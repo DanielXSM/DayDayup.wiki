@@ -378,4 +378,19 @@ Thread-5所有线程写入完毕，继续处理其他任务...
 Thread-6所有线程写入完毕，继续处理其他任务...
 Thread-7所有线程写入完毕，继续处理其他任务...
 ``` 
-# 三.Semaphore用法 
+# 五.Semaphore用法 
+
+## Semaphore翻译成字面意思为 信号量，Semaphore可以控同时访问的线程个数，通过 acquire() 获取一个许可，如果没有就等待，而 release() 释放一个许可。 
+
+**Semaphore类位于java.util.concurrent包下，它提供了2个构造器：** 
+``` java 
+public Semaphore(int permits) {          //参数permits表示许可数目，即同时可以允许多少线程进行访问
+    sync = new NonfairSync(permits);
+}
+public Semaphore(int permits, boolean fair) {    //这个多了一个参数fair表示是否是公平的，即等待时间越久的越先获取许可
+    sync = (fair)? new FairSync(permits) : new NonfairSync(permits);
+}
+``` 
+
+
+
