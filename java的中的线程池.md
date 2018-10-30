@@ -33,7 +33,8 @@ public static ExecutorService newCachedThreadPool() {
     
 **创建一个指定工作线程数量的线程池。每当提交一个任务就创建一个工作线程，如果工作线程数量达到线程池初始的最大数，则将提交的任务存入到池队列中。**
 **public static ExecutorService newFixedThreadPool(int nThreads) 
-nThreads - 池中的线程数** 
+nThreads - 池中的线程数**  
+
 **源码**
 ``` java
 public static ExecutorService newSingleThreadExecutor() {
@@ -69,7 +70,8 @@ public class ThreadPoolExecutorTest {
  
 ```
 ## 3. newScheduledThreadPool 
-**创建一个线程池，它可安排在给定延迟后运行命令或者定期地执行。** 
+**创建一个线程池，它可安排在给定延迟后运行命令或者定期地执行。**  
+
 **源码**
 ``` java
  public ScheduledThreadPoolExecutor(int corePoolSize) {
@@ -115,7 +117,18 @@ public class ThreadPoolExecutorTest {
 
 **创建一个使用单个 worker 线程的 Executor，以无界队列方式来运行该线程。（注意，如果因为在关闭前的执行期间出现失败而终止了此单个线程，那么如果需要，一个新线程将代替它执行后续的任务）。可保证顺序地执行各个任务，并且在任意给定的时间不会有多个线程是活动的。与其他等效的 newFixedThreadPool(1)不同，可保证无需重新配置此方法所返回的执行程序即可使用其他的线程。
 
-**
+** 
+
+**源码**
+``` java
+public static ExecutorService newSingleThreadExecutor() {
+        return new FinalizableDelegatedExecutorService
+            (new ThreadPoolExecutor(1, 1,
+                                    0L, TimeUnit.MILLISECONDS,
+                                    new LinkedBlockingQueue<Runnable>()));
+    }
+
+```
 ``` java
 public class ThreadPoolExecutorTest {   
     public static void main(String[] args) {
