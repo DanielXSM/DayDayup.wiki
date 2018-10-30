@@ -19,6 +19,29 @@ public static ExecutorService newCachedThreadPool() {
                                       60L, TimeUnit.SECONDS,
                                       new SynchronousQueue<Runnable>());
     }
+```
+``` java
+public class ThreadPoolExecutorTest {
+     public static void main(String[]  args ) {
+        ExecutorService cacheThreadPool =Executors.newCachedThreadPool();
+         for(int i =1;i<=5;i++){
+             final int index=i ;
+             try{
+                Thread.sleep(1000);
+            }catch(InterruptedException  e ) {
+                 e.printStackTrace();
+            }
+             cacheThreadPool.execute(new Runnable(){
+                 @Override
+                 public void run() {
+                    System.out.println("第" +index +"个线程" +Thread.currentThread().getName());    
+                }    
+            });
+        }
+    }
+}
+
+--------------------- 
 
 //输出结果
 第1个线程pool-1-thread-1
