@@ -77,4 +77,49 @@ public class ThreadPoolExecutorTest {
 --------------------- 
 
 ```
+**定期执行示例代码**
+``` java
+public class ThreadPoolExecutorTest {   
+    public static void main(String[] args) {
+
+        ScheduledExecutorService scheduledThreadPool= Executors.newScheduledThreadPool(3);       
+    scheduledThreadPool.scheduleAtFixedRate(newRunnable(){        
+        @Override            
+        public void run() {
+             System.out.println("延迟1秒后每三秒执行一次");
+          }
+     },1,3,TimeUnit.SECONDS);
+ }
+
+}
+--------------------- 
+表示延迟1秒后每3秒执行一次。
+```
+## 4.newSingleThreadExecutor  
+
+**创建一个使用单个 worker 线程的 Executor，以无界队列方式来运行该线程。（注意，如果因为在关闭前的执行期间出现失败而终止了此单个线程，那么如果需要，一个新线程将代替它执行后续的任务）。可保证顺序地执行各个任务，并且在任意给定的时间不会有多个线程是活动的。与其他等效的 newFixedThreadPool(1)不同，可保证无需重新配置此方法所返回的执行程序即可使用其他的线程。
+
+**
+``` java
+public class ThreadPoolExecutorTest {   
+    public static void main(String[] args) {
+        ExecutorService singleThreadPool= Executors.newSingleThreadExecutor();       
+        for(int i=1;i<=5;i++){           
+            int index=i;           
+        singleThreadPool.execute(new Runnable(){
+              @Override
+              public void run() {                  
+                try{
+                 System.out.println("第"+index+"个线程");
+                Thread.sleep(2000);
+                 }catch(InterruptedException e) {                        
+                    e.printStackTrace();
+                }
+            }  });
+        }
+    }
+}
+
+```
+
 
