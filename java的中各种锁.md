@@ -112,3 +112,142 @@
 
 * 5）Lock可以提高多个线程进行读操作的效率。
 **lock的使用案例https://blog.csdn.net/zengmingen/article/details/53260650**
+## reentrantLock 的codition 
+**生产者-消费者（producer-consumer）问题，也称作有界缓冲区（bounded-buffer）问题，两个进程共享一个公共的固定大小的缓冲区。
+其中一个是生产者，用于将消息放入缓冲区；另外一个是消费者，用于从缓冲区中取出消息。
+问题出现在当缓冲区已经满了，而此时生产者还想向其中放入一个新的数据项的情形，其解决方法是让生产者此时进行休眠，等待消费者从缓冲区中取走了一个或者多个数据后再去唤醒它。
+同样地，当缓冲区已经空了，而消费者还想去取消息，此时也可以让消费者进行休眠，等待生产者放入一个或者多个数据时再唤醒它。
+
+Condition 将 Object 监视器方法（wait、notify 和 notifyAll）分解成截然不同的对象，以便通过将这些对象与任意 Lock 实现组合使用，为每个对象提供多个等待 set （wait-set）。
+
+其中，Lock 替代了 synchronized 方法和语句的使用，Condition 替代了 Object 监视器方法的使用。
+
+在Condition中，用await()替换wait()，用signal()替换notify()，用signalAll()替换notifyAll()，传统线程的通信方式，Condition都可以实现，这里注意，Condition是被绑定到Lock上的，要创建一个Lock的Condition必须用newCondition()方法。
+
+这样看来，Condition和传统的线程通信没什么区别，Condition的强大之处在于它可以为多个线程间建立不同的Condition，**
+
+**Condition的应用：** 
+``` java
+import java.util.concurrent.locks.Condition;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
+
+public class Main {
+    static class NumberWrapper {
+        public int value = 1;
+    }
+
+    public static void main(String[] args)  {
+        //初始化可重入锁
+        final Lock lock = new ReentrantLock();
+
+        //第一个条件当屏幕上输出到3
+        final Condition reachThreeCondition = lock.newCondition();
+        //第二个条件当屏幕上输出到6
+        final Condition reachSixCondition = lock.newCondition();
+
+        //NumberWrapper只是为了封装一个数字，一边可以将数字对象共享，并可以设置为final
+        //注意这里不要用Integer, Integer 是不可变对象
+        final NumberWrapper num = new NumberWrapper();
+        //初始化A线程
+        Thread threadA = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                //需要先获得锁
+                lock.lock();
+                try {
+                    System.out.println("threadA start write");
+                    //A线程先输出前3个数
+                    while (num.value <= 3) {
+                        System.out.println(num.value);
+                        num.value++;
+                    }
+                    //输出到3时要signal，告诉B线程可以开始了
+                    reachThreeCondition.signal();
+                } finally {
+                    lock.unlock();
+                }
+                lock.lock();
+                try {
+                    //等待输出6的条件
+                    reachSixCondition.await();
+                    System.out.println("threadA start write");
+                    //输出剩余数字
+                    while (num.value <= 9) {
+                        System.out.println(num.value);
+                        num.value++;
+                    }
+
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                } finally {
+                    lock.unlock();
+                }
+            }
+
+        });
+
+
+        Thread threadB = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    lock.lock();
+
+                    while (num.value <= 3) {
+                        //等待3输出完毕的信号
+                        reachThreeCondition.await();
+                    }
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                } finally {
+                    lock.unlock();
+                }
+                try {
+                    lock.lock();
+                    //已经收到信号，开始输出4，5，6
+                    System.out.println("threadB start write");
+                    while (num.value <= 6) {
+                        System.out.println(num.value);
+                        num.value++;
+                    }
+                    //4，5，6输出完毕，告诉A线程6输出完了
+                    reachSixCondition.signal();
+                } finally {
+                    lock.unlock();
+                }
+            }
+
+        });
+
+        //启动两个线程
+        threadB.start();
+        threadA.start();
+    }
+}
+
+结果：
+threadA start write
+1
+2
+3
+threadB start write
+4
+5
+6
+threadA start write
+7
+8
+9
+
+//基本思路就是首先要A线程先写1，2，3，这时候B线程应该等待reachThredCondition信号，而当A线程写完3之后就通过signal告诉B线程“我写到3了，该你了”，
+
+这时候A线程要等reachSixCondition信号，同时B线程得到通知，开始写4，5，6，写完4，5，6之后B线程通知A线程reachSixCondition条件成立了，这时候A线程就开始写剩下的7，8，9了。
+```
+### Condition与Object中的wati,notify,notifyAll区别： 
+* 1.Condition中的await()方法相当于Object的wait()方法，Condition中的signal()方法相当于Object的notify()方法，Condition中的signalAll()相当于Object的notifyAll()方法。
+不同的是，Object中的这些方法是和同步锁捆绑使用的；而Condition是需要与互斥锁/共享锁捆绑使用的。 
+
+* Condition它更强大的地方在于：能够更加精细的控制多线程的休眠与唤醒。对于同一个锁，我们可以创建多个Condition，在不同的情况下使用不同的Condition。
+例如，假如多线程读/写同一个缓冲区：当向缓冲区中写入数据之后，唤醒"读线程"；当从缓冲区读出数据之后，唤醒"写线程"；并且当缓冲区满的时候，"写线程"需要等待；当缓冲区为空时，"读线程"需要等待。 
+如果采用Object类中的wait(),notify(),notifyAll()实现该缓冲区，当向缓冲区写入数据之后需要唤醒"读线程"时，不可能通过notify()或notifyAll()明确的指定唤醒"读线程"，而只能通过notifyAll唤醒所有线程(但是notifyAll无法区分唤醒的线程是读线程，还是写线程)。 但是，通过Condition，就能明确的指定唤醒读线程。
