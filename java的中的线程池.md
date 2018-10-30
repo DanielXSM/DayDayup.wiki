@@ -34,6 +34,15 @@ public static ExecutorService newCachedThreadPool() {
 **创建一个指定工作线程数量的线程池。每当提交一个任务就创建一个工作线程，如果工作线程数量达到线程池初始的最大数，则将提交的任务存入到池队列中。**
 **public static ExecutorService newFixedThreadPool(int nThreads) 
 nThreads - 池中的线程数** 
+**源码**
+``` java
+public static ExecutorService newSingleThreadExecutor() {
+        return new FinalizableDelegatedExecutorService
+            (new ThreadPoolExecutor(1, 1,
+                                    0L, TimeUnit.MILLISECONDS,
+                                    new LinkedBlockingQueue<Runnable>()));
+    }
+```
 
 ``` java
 public class ThreadPoolExecutorTest {
@@ -61,6 +70,13 @@ public class ThreadPoolExecutorTest {
 ```
 ## 3. newScheduledThreadPool 
 **创建一个线程池，它可安排在给定延迟后运行命令或者定期地执行。** 
+**源码**
+``` java
+ public ScheduledThreadPoolExecutor(int corePoolSize) {
+        super(corePoolSize, Integer.MAX_VALUE, 0, NANOSECONDS,
+              new DelayedWorkQueue());
+    }
+```
 ``` java
 
 public class ThreadPoolExecutorTest {    
