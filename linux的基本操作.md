@@ -44,6 +44,9 @@
 #### 4:解压gz文件 ：**tar -zxvf test.tar.gz** 
 #### 5:解压zip文件 ：**unzip test.zip**
   
-
+## 查看日志 
+#### 查看头10行的：**head -n 10 example.txt** 
+#### 查看后10行的：**tail -n 10 example.txt** 
+#### 查看日志最新的10行: **tail -f example.log** 
 
 
