@@ -33,7 +33,17 @@
 #### 2:复制当前目录"test/"下的所有的文件到新的目录 newtest下 ：**cp –r test/ newtest** 
 #### 3：远程拷贝（从远处复制目录到本地） ：**scp -r root@192.168.120.204:/opt/soft/mongodb /opt/soft/** 
 #### 4：远程拷贝（从远处复制文件到本地目录） ：**scp root@192.168.120.204:/opt/soft/nginx-0.5.38.tar.gz /opt/soft/**  
-#### 5：远程拷贝（从本地服务器复制到远程服务器：） ：**scp local_file remote_username@remote_ip:remote_folder**  
+#### 5：远程拷贝（从本地服务器复制到远程服务器：） ：**scp local_file remote_username@remote_ip:remote_folder** 
+## 四 权限
+#### 切换用户：**su -username** 
+#### 修改文件权限: **chmod 777 file.java** 
+## 文件 
+#### 1:压缩文件 **tar -czf test.tar.gz /test1 /test2** 
+#### 2:压缩成zip 的文件 ：**zip -r test.zip /test** 
+#### 3:列出压缩文件的列表 ：**tar tzf test.tar.gz** 
+#### 4:解压gz文件 ：**tar -zxvf test.tar.gz** 
+#### 5:解压zip文件 ：**unzip test.zip**
+  
 
 
 
