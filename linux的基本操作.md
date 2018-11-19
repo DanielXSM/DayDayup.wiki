@@ -48,5 +48,9 @@
 #### 查看头10行的：**head -n 10 example.txt** 
 #### 查看后10行的：**tail -n 10 example.txt** 
 #### 查看日志最新的10行: **tail -f example.log** 
+#### 查看日志的后10000行,关键字是 Exception 的前后50行的日志：**tail -n 10000 aa.log|grep -C 50 'Exception'** 
+#### 根据行号查找对应的数据1：**cat -n aa.log |grep 'aa'**  
+#### 根据行号查找对应的数据2：**cat -n aa.log |tail -n +3586|head -n 100**  
+#### less查看日志：**less a.log**
 
 
