@@ -36,6 +36,8 @@
 #### 5：远程拷贝（从本地服务器复制到远程服务器：） ：**scp local_file remote_username@remote_ip:remote_folder** 
 ## 五: 权限
 #### 切换用户：**su -username** 
+#### **su方式切换是须要输入目标用户的password。而sudo仅仅须要输入自己的password，所以sudo能够保护目标用户的password不外流的。当帮root管理系统的时候，su是直接将root全部权利交给用户。而sudo能够更好分工，仅仅要配置好/etc/sudoers，这样sudo能够保护系统更安全，并且分工明白，有条不紊。**
+#### 例如：**sudo head head -n 30000 /etc/sudoers**
 #### 修改文件权限: **chmod 777 file.java** 
 ## 六：文件 
 #### 1:压缩文件 **tar -czf test.tar.gz /test1 /test2** 
@@ -52,5 +54,31 @@
 #### 根据行号查找对应的数据1：**cat -n aa.log |grep 'aa'**  
 #### 根据行号查找对应的数据2：**cat -n aa.log |tail -n +3586|head -n 100**  
 #### less查看日志：**less a.log**
+
+## 八 系统配置 
+#### 在LINUX 系统中的配置文件的路径为：**/etc/profile** 
+#### 使用 **cat/etc/profile** 来查看配置文件的内容，profile 配置文件的的信息：
+* export JAVA_HOME =/opt/jdk 
+* export CLASSPATH=. 
+* export PATH=/opt/jdk/bin:$PATH  
+**JAVA_HOME 指向JAVA JDK 的安装目录，通知某些软件如何找到JDK的安装目录，CLASS_PATH 表示类的搜索路径，简单的可以点.PATH 指向的JAK的bin 的目录 javac 和java等命令安装在此目录中** 
+## 查看端口号 
+#### 查看端口的状态 ：**lsof -i:8080** 
+#### 查看哪些端口被打开：**netstat -anp** 
+#### 关闭端口号(通过iptables工具将该端口禁掉，)1：**sudo iptables -A INPUT -p tcp --dport $PORT -j DROP"** , **sudo iptables -A OUTPUT -p tcp --dport $PORT -j DROP"** 
+#### 关闭端口号(关掉对应的应用程序，则端口就自然关闭了)2：**kill -9 PID" (PID：进程号)** 
+
+#### kill -sig pid,这里的 sig 可以是信号对应的数字，也可以是信号名，比如你如果用 kill -9 pid 实际是发 9号信号给进城，9对应的信号名是 KILL。所以 kill -9 等价于 kill -KILL pid。 常用的几个信号是 :
+|   端口  |数字|  描述  |
+| :---: | :---: | :---: |
+| INT|2| 这个就是你在bash下面用Ctrl+C 来结束一个程序时，bash会向进程发送这个信号，默认的，进程收到这个程序会结束。 你可以用 kill -INT pid 来发这个信号。  |
+|   QUIT  |3|  这个是你在bash下用 Ctrl+\ 来结束程序时，发的信号，进程默认受到这个信号后也是结束  |
+|  KILL  |9| 这个信号之所以被称为“强杀”，就是因为无法改变进程收到这个信号后所执行的动作，进程只能退出。(前面说的两个信号，虽然默认是退出，但是应用程序自己可以通过signal系统调用来修改成其他动作，比如忽略那两个信号等动作)  | 
+#### 打开端口号,1. 开放端口命令：：**1： /sbin/iptables -I INPUT -p tcp --dport 8080 -j ACCEPT** **2.保存：/etc/rc.d/init.d/iptables save**  **3.重启服务：/etc/init.d/iptables restart** **4.查看端口是否开放：/sbin/iptables -L -n**
+#### 直接编辑/etc/sysconfig/iptables文件：**1.编辑/etc/sysconfig/iptables文件：vi /etc/sysconfig/iptables, 加入内容并保存：-A RH-Firewall-1-INPUT -m state --state NEW -m tcp -p tcp --dport 8080 -j ACCEPT**  **2.重启服务：/etc/init.d/iptables restart**  ** 3.查看端口是否开放：/sbin/iptables -L -n**
+
+
+
+
 
 
