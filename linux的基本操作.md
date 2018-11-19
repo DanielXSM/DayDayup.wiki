@@ -76,6 +76,12 @@
 |  KILL  |9| 这个信号之所以被称为“强杀”，就是因为无法改变进程收到这个信号后所执行的动作，进程只能退出。(前面说的两个信号，虽然默认是退出，但是应用程序自己可以通过signal系统调用来修改成其他动作，比如忽略那两个信号等动作)  | 
 #### 打开端口号,1. 开放端口命令：：**1： /sbin/iptables -I INPUT -p tcp --dport 8080 -j ACCEPT** **2.保存：/etc/rc.d/init.d/iptables save**  **3.重启服务：/etc/init.d/iptables restart** **4.查看端口是否开放：/sbin/iptables -L -n**
 #### 直接编辑/etc/sysconfig/iptables文件：**1.编辑/etc/sysconfig/iptables文件：vi /etc/sysconfig/iptables, 加入内容并保存：-A RH-Firewall-1-INPUT -m state --state NEW -m tcp -p tcp --dport 8080 -j ACCEPT**  **2.重启服务：/etc/init.d/iptables restart**  ** 3.查看端口是否开放：/sbin/iptables -L -n**
+ ## 防火墙
+#### 查看防火墙的状态: **service iptables status**  ** /etc/init.d/iptables status**
+#### 开启防火墙:** service iptables start** 
+#### 关闭防火墙：**service iptables stop**  
+#### 暂时关闭防火墙：** /etc/init.d/iptables stop** 
+#### 重启iptables :** /etc/init.d/iptables restart** 
 
 
 
