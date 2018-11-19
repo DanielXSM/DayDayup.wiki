@@ -1,4 +1,6 @@
-## 一：find 命令
+## <font color="#0099ff" size=7 face="黑体">一：find 命令<font>
+ 
+<font color=gray size=5>gray</font>
 
 #### 1:查找文件（根据文件格式进行查找）查找/home 下的以.txt结尾的文件：**find /home -name "*.txt"** 
 
