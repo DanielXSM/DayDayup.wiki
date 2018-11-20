@@ -103,7 +103,15 @@
 #### 9：例如：将系统日期设定成2009年11月3日的命令: **date -s 11/03/2009** 
 #### 10：将系统时间设定成下午5点55分55秒的命令: **date -s 17:55:55** 
 #### 11: 将当前时间和日期写入BIOS，避免重启后失效:**hwclock -w** 
-#### 12:不加参数可以直接看到本月月历: **cal**
+#### 12:不加参数可以直接看到本月月历: **cal** 
+## 执行jar包命令 
+#### 执行jar命令：**nohup /app/jdk1.8.0_45/bin/java -jar -Dspring.profiles.active=test /app/jar/ROOT/temp/opti/tamc-service-api.jar >/app/jar/ROOT/temp/tamc-service-api.log 2>&1 &**  
+#### 执行jar 命令 **nohup > notify.log java -jar tamc-cloud-notify.jar 2>&1 &** 
+#### 执行jar命令 **nohup /app/jdk1.8.0_45/bin/java -jar -Dspring.profiles.active=test /app/jar/ROOT/temp/opti/tamc-service-api.jar >/app/jar/ROOT/temp/tamc-service-api.log 2>&**  
+#### 执行jar命令 **app/jdk1.8.0_45/bin/java -jar -Dspring.profiles.active=test /app/jar/ROOT/tamc-service-api.jar >/app/jar/logs/tamc-service-api.log 2>&1 &**  
+#### 执行jar包   1234是生成的日志文件 **nohup java -Xms1024m -Xmx2048m -jar ecn.cron.jar >1234 & tail -f 1234** 
+#### 执行jar包 **nohup > notify.log java -jar tamc-cloud-notify.jar 2>&1 &**
+
 
 
 
