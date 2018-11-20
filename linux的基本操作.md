@@ -65,7 +65,7 @@
 * export CLASSPATH=. 
 * export PATH=/opt/jdk/bin:$PATH  
 **JAVA_HOME 指向JAVA JDK 的安装目录，通知某些软件如何找到JDK的安装目录，CLASS_PATH 表示类的搜索路径，简单的可以点.PATH 指向的JAK的bin 的目录 javac 和java等命令安装在此目录中** 
-## 查看端口号 
+## 九查看端口号 
 #### 查看端口的状态 ：**lsof -i:8080** 
 #### 查看哪些端口被打开：**netstat -anp** 
 #### 关闭端口号(通过iptables工具将该端口禁掉，)1：**sudo iptables -A INPUT -p tcp --dport $PORT -j DROP"** , **sudo iptables -A OUTPUT -p tcp --dport $PORT -j DROP"** 
@@ -79,7 +79,7 @@
 |  KILL  |9| 这个信号之所以被称为“强杀”，就是因为无法改变进程收到这个信号后所执行的动作，进程只能退出。(前面说的两个信号，虽然默认是退出，但是应用程序自己可以通过signal系统调用来修改成其他动作，比如忽略那两个信号等动作)  | 
 #### 打开端口号,1. 开放端口命令：：**1： /sbin/iptables -I INPUT -p tcp --dport 8080 -j ACCEPT** **2.保存：/etc/rc.d/init.d/iptables save**  **3.重启服务：/etc/init.d/iptables restart** **4.查看端口是否开放：/sbin/iptables -L -n**
 #### 直接编辑/etc/sysconfig/iptables文件：**1.编辑/etc/sysconfig/iptables文件：vi /etc/sysconfig/iptables, 加入内容并保存：-A RH-Firewall-1-INPUT -m state --state NEW -m tcp -p tcp --dport 8080 -j ACCEPT**  **2.重启服务：/etc/init.d/iptables restart**  ** 3.查看端口是否开放：/sbin/iptables -L -n**
- ## 防火墙
+ ## 十：防火墙
 #### 查看防火墙的状态: **service iptables status**  ** /etc/init.d/iptables status**
 #### 开启防火墙:** service iptables start** 
 #### 关闭防火墙：**service iptables stop**  
@@ -88,7 +88,7 @@
 #### 获取外网的ip:**curl ipecho.net/plain ** 
 #### 更改文件夹的权限,路径权限：**chown centos.centos /app/jar -R 更改文件夹的权限。路径全线**  
 #### 修改文件夹的读写和执行权限： **chmod 777 file**
-## 查看系统信息
+## 十一：查看系统信息
 #### 查看内存信息：**free -m** 
 #### 查看系统的日志信息：**cat /var/log/messages** 
 ## 设置服务器时间 
@@ -104,13 +104,13 @@
 #### 10：将系统时间设定成下午5点55分55秒的命令: **date -s 17:55:55** 
 #### 11: 将当前时间和日期写入BIOS，避免重启后失效:**hwclock -w** 
 #### 12:不加参数可以直接看到本月月历: **cal** 
-## 执行jar包命令 
+## 十二 ：执行jar包命令 
 #### 执行jar命令：**nohup /app/jdk1.8.0_45/bin/java -jar -Dspring.profiles.active=test /app/jar/ROOT/temp/opti/tamc-service-api.jar >/app/jar/ROOT/temp/tamc-service-api.log 2>&1 &**  
-#### 执行jar 命令 **nohup > notify.log java -jar tamc-cloud-notify.jar 2>&1 &** 
-#### 执行jar命令 **nohup /app/jdk1.8.0_45/bin/java -jar -Dspring.profiles.active=test /app/jar/ROOT/temp/opti/tamc-service-api.jar >/app/jar/ROOT/temp/tamc-service-api.log 2>&**  
-#### 执行jar命令 **app/jdk1.8.0_45/bin/java -jar -Dspring.profiles.active=test /app/jar/ROOT/tamc-service-api.jar >/app/jar/logs/tamc-service-api.log 2>&1 &**  
-#### 执行jar包   1234是生成的日志文件 **nohup java -Xms1024m -Xmx2048m -jar ecn.cron.jar >1234 & tail -f 1234** 
-#### 执行jar包 **nohup > notify.log java -jar tamc-cloud-notify.jar 2>&1 &**
+#### 执行jar 命令： **nohup > notify.log java -jar tamc-cloud-notify.jar 2>&1 &** 
+#### 执行jar命令： **nohup /app/jdk1.8.0_45/bin/java -jar -Dspring.profiles.active=test /app/jar/ROOT/temp/opti/tamc-service-api.jar >/app/jar/ROOT/temp/tamc-service-api.log 2>&**  
+#### 执行jar命令： **app/jdk1.8.0_45/bin/java -jar -Dspring.profiles.active=test /app/jar/ROOT/tamc-service-api.jar >/app/jar/logs/tamc-service-api.log 2>&1 &**  
+#### 执行jar包：   1234是生成的日志文件 **nohup java -Xms1024m -Xmx2048m -jar ecn.cron.jar >1234 & tail -f 1234** 
+#### 执行jar包： **nohup > notify.log java -jar tamc-cloud-notify.jar 2>&1 &**
 
 
 
