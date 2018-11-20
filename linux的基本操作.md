@@ -37,6 +37,9 @@
 ## 五: 权限
 #### 切换用户：**su -username** 
 #### **su方式切换是须要输入目标用户的password。而sudo仅仅须要输入自己的password，所以sudo能够保护目标用户的password不外流的。当帮root管理系统的时候，su是直接将root全部权利交给用户。而sudo能够更好分工，仅仅要配置好/etc/sudoers，这样sudo能够保护系统更安全，并且分工明白，有条不紊。**
+####  **sudo -s  切换root权限 ,sudo su 和 sudo -s都是切换到root用户，不同的是：**
+* sudo su 环境用的是目标用户(root)的环境
+* sudo -s 环境用的是当前用户本身的环境
 #### 例如：**sudo head head -n 30000 /etc/sudoers**
 #### 修改文件权限: **chmod 777 file.java** 
 ## 六：文件 
@@ -81,7 +84,26 @@
 #### 开启防火墙:** service iptables start** 
 #### 关闭防火墙：**service iptables stop**  
 #### 暂时关闭防火墙：** /etc/init.d/iptables stop** 
-#### 重启iptables :** /etc/init.d/iptables restart** 
+#### 重启iptables :** /etc/init.d/iptables restart**  
+#### 获取外网的ip:**curl ipecho.net/plain ** 
+#### 更改文件夹的权限,路径权限：**chown centos.centos /app/jar -R 更改文件夹的权限。路径全线**  
+#### 修改文件夹的读写和执行权限： **chmod 777 file**
+## 查看系统信息
+#### 查看内存信息：**free -m** 
+#### 查看系统的日志信息：**cat /var/log/messages** 
+## 设置服务器时间 
+#### 1:安装ntpdate 工具 
+#### 2：设置系统时间与网络时间同步： **ntpdate cn.pool.ntp.org** 或者 **ntpdate -u -u ntp1.aliyun.com**
+#### 3：查看当前时区**date -R** 
+#### 4: 方法A,修改设置Linux服务器时区,**tzselect** 
+#### 5: 方法B 仅限于RedHat Linux 和 CentOS**"timeconfig"** 
+#### 6: 方法C,适用于Debian,**dpkg-reconfigure tzdata** 
+#### 7:复制相应的时区文件，替换系统时区文件；或者创建链接文件:**cp /usr/share/zoneinfo/$主时区/$次时区 /etc/localtime** 例如：**cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime** 
+#### 8：查看和修改Linux的时间: **date"**  
+#### 9：例如：将系统日期设定成2009年11月3日的命令: **date -s 11/03/2009** 
+#### 10：将系统时间设定成下午5点55分55秒的命令: **date -s 17:55:55** 
+#### 11: 将当前时间和日期写入BIOS，避免重启后失效:**hwclock -w** 
+#### 12:不加参数可以直接看到本月月历: **cal**
 
 
 
