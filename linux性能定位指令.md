@@ -14,6 +14,30 @@
 ### 根据进程查看**top -H -p查看某个进程内部线程占用情况分析: pstack显示每个进程的栈跟踪**  
 ### 下载当前的java线程栈 **sudo -u tomcat jstack -l 384>/1.txt** 
 ### dump java堆数据 **sudo -u tomcat jmap -dump:live,format=b,file=/dump201612271310.dat 384** 
+### 1：死锁：Deadlock 2:执行中Runnable 3:等待资源Waiting on condition 4:等待获取监视器 Waiting on monitor entry 暂停：Suspended  对象等待中：Object.wait()或TIMED_WAITING 阻塞：Blocked 停止:Parked
+### uptime **21:42:47 up 24 days,  7:40,  2 users,  load average: 0.33, 0.67, 0.46 — 系统已经运行了24天7小时40分钟（在这期间系统没有重启过的吆！users — 当前有2个用户登录系统）load average后面的三个数分别是1分钟、5分钟、15分钟的负载情况。load average数据是每隔5秒钟检查一次活跃的进程数，然后按特定算法计算出的数值。如果这个数除以逻辑CPU的数量，结果高于5的时候就表明系统在超负荷运转了。** 
+### **Tasks: 112 total,   1 running, 111 sleeping,   0 stopped,   0 zombie** **系统现在共有112个进程，其中处于运行中的有1个，111个在休眠（sleep），stoped状态的有0个，zombie状态（僵尸）的有0个**  
+### **%Cpu(s):  0.3 us,  0.7 sy,  0.0 ni, 98.8 id,  0.0 wa,  0.0 hi,  0.0 si,  0.2 st**  **** 
+### 
+* 5.9%us — 用户空间占用CPU的百分比。
+* 3.4% sy — 内核空间占用CPU的百分比。
+* 0.0% ni — 改变过优先级的进程占用CPU的百分比
+* 90.4% id — 空闲CPU百分比
+* 0.0% wa — IO等待占用CPU的百分比
+* 0.0% hi — 硬中断（Hardware IRQ）占用CPU的百分比
+* 0.2% si — 软中断（Software Interrupts）占用CPU的百分比 
+### **第四行,内存状态，具体信息如下：**
+* 32949016k total — 物理内存总量（32GB）
+* 14411180k used — 使用中的内存总量（14GB）
+* 18537836k free — 空闲内存总量（18GB）
+* 169884k buffers — 缓存的内存量 （169M）
+### **第五行，swap交换分区信息，具体信息说明如下：**
+* 32764556k total — 交换区总量（32GB）
+* 0k used — 使用的交换区总量（0K）
+* 32764556k free — 空闲交换区总量（32GB）
+* 3612636k cached — 缓冲的交换区总量（3.6GB）
+
+
 
 
 
