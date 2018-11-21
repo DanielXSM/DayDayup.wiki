@@ -1,4 +1,4 @@
-## pom需要引入的jar 包
+## 一：pom需要引入的jar 包
 ``` java 
 <!--jwt-->
         <dependency>
@@ -8,7 +8,7 @@
         </dependency>
 ```
 
-## 生成token 
+## 二：生成token 
 
 ``` java 
 
@@ -41,6 +41,7 @@ public class JWTTokenUtil {
     }
 }
 ```  
+## 三：jwt工具类
 ``` java 
 public class JWTHelper {
 
@@ -97,7 +98,7 @@ public class JWTHelper {
     }
 ```
 
-## token 校验 
+## 四：token 校验 
 ``` java  
 try {
                     userVo = jwtTokenUtil.getInfoFromToken(token);
