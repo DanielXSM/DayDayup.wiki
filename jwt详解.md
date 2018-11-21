@@ -1,0 +1,84 @@
+## 生成token 
+
+``` java 
+
+@Component
+public class JWTTokenUtil {
+
+    @Value("${jwt.expire}")
+    private long expire;
+    @Value("${jwt.sign-key}")
+    private String signKey;
+
+    /**
+     * 生成token
+     * @param userVo
+     * @return
+     * @throws Exception
+     */
+    public String generateToken(UserVo userVo) throws Exception {
+        return JWTHelper.generateToken(userVo,signKey,expire);
+    }
+
+    /**
+     * 解析token获取token中的信息
+     * @param token
+     * @return
+     * @throws Exception
+     */
+    public UserVo getInfoFromToken(String token) throws Exception {
+        return JWTHelper.getInfoFromToken(token,signKey);
+    }
+}
+```  
+``` java 
+public class JWTHelper {
+
+    /**
+     * 密钥加密token
+     *
+     * @param userVo
+     * @param signKey
+     * @param expire
+     * @return
+     * @throws Exception
+     */
+    public static String generateToken(UserVo userVo, String signKey, long expire) throws Exception {
+        String compactJws = Jwts.builder()
+                .setSubject(userVo.getUserId())
+                .claim(TokenMConstants.JWT_KEY_USER_ID, userVo.getUserId())
+                .claim(TokenMConstants.JWT_KEY_NAME, userVo.getUserName()+System.currentTimeMillis())
+                .setIssuedAt(new Date())
+                .setExpiration(new Date(System.currentTimeMillis() + expire))
+                .signWith(SignatureAlgorithm.HS256, signKey)
+                .compact();
+        return compactJws;
+    }
+
+    /**
+     * 公钥解析token
+     *
+     * @param token
+     * @return
+     * @throws Exception
+     */
+    public static Jws<Claims> parserToken(String token, String signKey) throws Exception {
+        Jws<Claims> claimsJws = Jwts.parser().setSigningKey(signKey).parseClaimsJws(token);
+        return claimsJws;
+    }
+
+    /**
+     * 获取token中的用户信息
+     *
+     * @param token
+     * @param pubKeyPath
+     * @return
+     * @throws Exception
+     */
+    public static UserVo getInfoFromToken(String token, String pubKeyPath) throws Exception {
+        Jws<Claims> claimsJws = parserToken(token, pubKeyPath);
+        Claims body = claimsJws.getBody();
+        return new UserVo(body.getSubject(), StringHelper.getObjectValue(body.get(TokenMConstants.JWT_KEY_USER_ID)), StringHelper.getObjectValue(body.get(TokenMConstants.JWT_KEY_NAME)));
+    }
+}
+```
