@@ -1,3 +1,13 @@
+## pom需要引入的jar 包
+``` java 
+<!--jwt-->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt</artifactId>
+            <version>${jwt.version}</version>0.9.0
+        </dependency>
+```
+
 ## 生成token 
 
 ``` java 
@@ -78,7 +88,11 @@ public class JWTHelper {
     public static UserVo getInfoFromToken(String token, String pubKeyPath) throws Exception {
         Jws<Claims> claimsJws = parserToken(token, pubKeyPath);
         Claims body = claimsJws.getBody();
-        return new UserVo(body.getSubject(), StringHelper.getObjectValue(body.get(TokenMConstants.JWT_KEY_USER_ID)), StringHelper.getObjectValue(body.get(TokenMConstants.JWT_KEY_NAME)));
+        return new UserVo(body.getSubject(), getObjectValue(body.get(TokenMConstants.JWT_KEY_USER_ID)), getObjectValue(body.get(TokenMConstants.JWT_KEY_NAME)));
     }
 }
+
+   public static String getObjectValue(Object obj){
+        return obj==null?"":obj.toString();
+    }
 ```
