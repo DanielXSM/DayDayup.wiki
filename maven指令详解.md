@@ -5,3 +5,21 @@
 ### 打成jar包： mvn clean compile package -P au-product 线上 
 ### 打测试环境的jar包：mvn clean -Dspring.profiles.active=test -Dmaven.test.skip=true package  
 ### 强制拽取私服jar打jar包：mvn -U clean package install  -s /app/apache-maven-3.2.5/conf/settings.xml -Dmaven.test.skip=true
+## 当 Surefire 插件到达 test 目标的时候，如果 maven.test.skip 设置为 true ，它就会跳过单元测试。 另一种配置 Maven 跳过单元测试的方法是给你项目的 pom.xml 添加这个配置。 你需要为你的 build 添加 plugin 元素。
+``` java 
+<project>
+[...]
+< build>
+   < plugins>
+     < plugin>
+       < groupId>org.apache.maven.plugins</groupId>
+       < artifactId>maven-surefire-plugin</artifactId>
+       < configuration>
+         < skip>true</skip>
+       < /configuration>
+     < /plugin>
+   < /plugins>
+< /build>
+[...]
+< /project> 
+```
