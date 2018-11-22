@@ -57,10 +57,91 @@
 ### 2.高亮显示当前运行进程，敲击键盘“b”（打开/关闭加亮效果），top的视图变化如下： 
 ### **我们发现进程id为2570的“top”进程被加亮了，top进程就是视图第二行显示的唯一的运行态（runing）的那个进程，可以通过敲击“y”键关闭或打开运行态进程的加亮效果。**  
 ###  进程字段排序 **敲击键盘“x”（打开/关闭排序列的加亮效果）** **通过”shift + >”或”shift + <”可以向右或左改变排序列，下图是按一次”shift + >”的效果图,视图现在已经按照%MEM来排序。** 
-### 查看磁盘 **df -m **  **df-h**
+### 查看磁盘 **df -m **  **df-h** 
 
 
 
+### 虚拟机参数查询：**jmap -heap pid**  
+``` java
+Heap Configuration:
+   MinHeapFreeRatio         = 0
+   MaxHeapFreeRatio         = 100
+   MaxHeapSize              = 2051014656 (1956.0MB)
+   NewSize                  = 42991616 (41.0MB)
+   MaxNewSize               = 683671552 (652.0MB)
+   OldSize                  = 87031808 (83.0MB)
+   NewRatio                 = 2
+   SurvivorRatio            = 8
+   MetaspaceSize            = 21807104 (20.796875MB)
+   CompressedClassSpaceSize = 1073741824 (1024.0MB)
+   MaxMetaspaceSize         = 17592186044415 MB
+   G1HeapRegionSize         = 0 (0.0MB)
+
+Heap Usage:
+PS Young Generation
+Eden Space:
+   capacity = 304087040 (290.0MB)
+   used     = 206032904 (196.48828887939453MB)
+   free     = 98054136 (93.51171112060547MB)
+   67.75458237220501% used
+From Space:
+   capacity = 1048576 (1.0MB)
+   used     = 1024872 (0.9773941040039062MB)
+   free     = 23704 (0.02260589599609375MB)
+   97.73941040039062% used
+To Space:
+   capacity = 14155776 (13.5MB)
+   used     = 0 (0.0MB)
+   free     = 14155776 (13.5MB)
+   0.0% used
+PS Old Generation
+   capacity = 139984896 (133.5MB)
+   used     = 56755656 (54.12641143798828MB)
+   free     = 83229240 (79.37358856201172MB)
+   40.54412841796875% used 
+
+各参数介绍：MaxHeapFreeRatio=100 //对应jvm启动参数 -XX:MaxHeapFreeRatio设置JVM堆最大空闲比率(default 70)  
+ MaxHeapSize=1956.0MB //对应jvm启动参数-XX:MaxHeapSize=设置JVM堆的最大大小 
+NewSize = 1.0MB //对应jvm启动参数-XX:NewSize=设置JVM堆的‘新生代’的默认大小 
+MaxNewSize =4095MB //对应jvm启动参数-XX:MaxNewSize=设置JVM堆的‘新生代’的最大大小 
+ OldSize = 4.0MB //对应jvm启动参数-XX:OldSize=<value>:设置JVM堆的‘老生代’的大小 
+ NewRatio = 8//对应jvm启动参数-XX:NewRatio=:‘新生代’和‘老生代’的大小比率 
+SurvivorRatio = 8 //对应jvm启动参数-XX:SurvivorRatio=设置年轻代中Eden区与Survivor区的大小比值 
+PermSize= 16.0MB //对应jvm启动参数-XX:PermSize=<value>:设置JVM堆的‘永生代’的初始大小  
+
+MaxPermSize=64.0MB //对应jvm启动参数-XX:MaxPermSize= :设置JVM堆的‘永生代’的最大大小
+Heap Usage: //堆内存分步 
+PS Young Generation 
+Eden Space: //Eden区内存分布
+
+capacity = 20381696(19.4375MB) //Eden区总容量 
+used = 20370032 (19.426376342773438MB) //Eden区已使用 
+
+free = 11664(0.0111236572265625MB) //Eden区剩余容量 
+
+99.94277218147106% used //Eden区使用比率 
+From Space: //其中一个Survivor区的内存分布 
+
+capacity = 8519680(8.125MB)
+ used = 32768(0.03125MB)      
+free = 8486912(8.09375MB) 
+
+0.38461538461538464% used 
+To Space: //另一个Survivor区的内存分布 
+capacity = 9306112 (8.875MB) 
+used = 0 (0.0MB)
+
+free = 9306112(8.875MB)      0.0% used  
+
+PS Perm Generation //当前的 “永生代” 内存分布 
+capacity = 32243712 (30.75MB) 
+used = 28918584 (27.57891082763672MB) 
+
+1 free = 3325128(3.1710891723632812MB) 
+
+jmap -histo pid
+查看堆内存(histogram)中的对象数量，大小
+```
 
 
 
