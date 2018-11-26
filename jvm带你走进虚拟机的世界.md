@@ -267,7 +267,9 @@ Object obj = new Object();
 
 中存储的就是对象的句柄地址，而句柄中包含了对象实例数据和类型数据各自的** 
 
-[图片](https://images0.cnblogs.com/i/485345/201405/300854449949413.jpg)
+[图片](https://images0.cnblogs.com/i/485345/201405/300854449949413.jpg)  
+
+对应的链接：https://www.cnblogs.com/dingyingsi/p/3760447.html
 
 
 
