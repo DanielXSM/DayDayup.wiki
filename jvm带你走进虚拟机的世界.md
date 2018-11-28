@@ -269,7 +269,30 @@ Object obj = new Object();
 
 [图片](https://images0.cnblogs.com/i/485345/201405/300854449949413.jpg)  
 
-对应的链接：https://www.cnblogs.com/dingyingsi/p/3760447.html
+对应的链接：https://www.cnblogs.com/dingyingsi/p/3760447.html 
+
+### java 堆的详解
+**关于java堆，新生代，老年代，Eden空间，From Survivor空间，To Survivor空间 
+java进程运行过程中创建的对象存放在堆中，堆被划分成两个不同的区域：新生代 ( Young )、老年代 ( Old )。新生代 ( Young ) 又被划分为三个区域：Eden、From Survivor、To Survivor。 
+堆的内存模型大致为： 
+ 
+默认的，新生代 ( Young ) 与老年代 ( Old ) 的比例的值为 1:2 ( 该值可以通过参数 –XX:NewRatio 来指定 )，即：新生代 ( Young ) = 1/3 的堆空间大小。 
+老年代 ( Old ) = 2/3 的堆空间大小。其中，新生代 ( Young ) 被细分为 Eden 和 两个 Survivor 区域，这两个 Survivor 区域分别被命名为 from 和 to，以示区分。 
+默认的，Edem : from : to = 8 : 1 : 1 ( 可以通过参数 –XX:SurvivorRatio 来设定 )，即： Eden = 8/10 的新生代空间大小，from = to = 1/10 的新生代空间大小。 
+JVM 每次只会使用 Eden 和其中的一块 Survivor 区域来为对象服务，所以无论什么时候，总是有一块 Survivor 区域是空闲着的。 
+因此，新生代实际可用的内存空间为 9/10 ( 即90% )的新生代空间。
+
+新生代是 GC 收集垃圾的频繁区域。 
+当对象在 Eden ( 包括一个 Survivor 区域，这里假设是 from 区域 ) 出生后，在经过一次 Minor GC 后，如果对象还存活，并且能够被另外一块 Survivor 区域所容纳 
+( 上面已经假设为 from 区域，这里应为 to 区域，即 to 区域有足够的内存空间来存储 Eden 和 from 区域中存活的对象 )，则使用复制算法将这些仍然还存活的对象复制到另外一块 Survivor 区域 ( 即 to 区域 ) 中，然后清理所使用过的 Eden 以及 Survivor 区域 ( 即 from 区域 )，并且将这些对象的年龄设置为1，以后对象在 Survivor 区每熬过一次 Minor GC，就将对象的年龄 + 1，当对象的年龄达到某个值时 ( 默认是 15 岁，可以通过参数 -XX:MaxTenuringThreshold 来设定 )，这些对象就会成为老年代。 
+但这也不是一定的，对于一些较大的对象 ( 即需要分配一块较大的连续内存空间 ) 则是直接进入到老年代。
+
+From Survivor区域与To Survivor区域是交替切换空间，在同一时间内两者中只有一个不为空 
+--------------------- 
+作者：muyundefeng 
+来源：CSDN 
+原文：https://blog.csdn.net/Muyundefeng/article/details/72667863 
+版权声明：本文为博主原创文章，转载请附上博文链接！**
 
 
 
