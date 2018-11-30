@@ -15,6 +15,13 @@ iml是 intellij idea的工程配置文件，里面是当前project的一些配�
 * @Controller的同义词，但仅用于框架提供的端点（因此它永远不会与用@Controller定义的用户自己的端点冲突）。
 与@RequestMapping和所有其他@Controller功能一起使用（and match with a FrameworkEndpointHandlerMapping in the servlet context）
 
+## @JsonInclude(value=Include.NON_NULL)
+* 是用再实体类的方法类的头上  作用是实体类的参数查询到的为null的不显示
+## @JsonFormat(pattern="yyyy-MM-dd HH:mm", timezone="GMT+8")
+* private Date regisDate; //注册时间 
+## @DateTimeFormat
+* 用于接收 前端传的时间值自动转换 可以是Date 可以是string   注意  格式要一样 如yyyy-MM-dd   yyyy/MM/ddd
+
 ## Eureka的server端会发出5个事件通知，分别是： 
 
 * EurekaInstanceCanceledEvent 服务下线事件
