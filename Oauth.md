@@ -1,3 +1,4 @@
+# https://www.cnblogs.com/xingxueliao/p/5911292.html
 ## OAUTH2认证服务器 
 ### 里采用认证服务器与资源服务器分离的方式。
 ### 一、授权服务配置： 
