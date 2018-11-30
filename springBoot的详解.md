@@ -15,6 +15,14 @@ iml是 intellij idea的工程配置文件，里面是当前project的一些配�
 * @Controller的同义词，但仅用于框架提供的端点（因此它永远不会与用@Controller定义的用户自己的端点冲突）。
 与@RequestMapping和所有其他@Controller功能一起使用（and match with a FrameworkEndpointHandlerMapping in the servlet context）
 
+## Eureka的server端会发出5个事件通知，分别是： 
+
+* EurekaInstanceCanceledEvent 服务下线事件
+* EurekaInstanceRegisteredEvent 服务注册事件
+* EurekaInstanceRenewedEvent 服务续约事件
+* EurekaRegistryAvailableEvent Eureka注册中心启动事件
+* EurekaServerStartedEvent Eureka Server启动事件
+
 
 
 
