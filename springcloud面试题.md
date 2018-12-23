@@ -24,3 +24,4 @@
         注册服务瘫痪。
 ### spring-cloud-config 的配置流程
   * https://blog.csdn.net/u012482647/article/details/78481524 
+  * spring-cloud 的bus https://www.cnblogs.com/huangjuncong/p/9077099.html
