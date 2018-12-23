@@ -22,3 +22,5 @@
       3. 当网络稳定时，当前实例新的注册信息会被同步到其它节点中]
         因此， Eureka可以很好的应对因网络故障导致部分节点失去联系的情况，而不会像zookeeper那样使整个 
         注册服务瘫痪。
+### spring-cloud-config 的配置流程
+  * https://blog.csdn.net/u012482647/article/details/78481524 
