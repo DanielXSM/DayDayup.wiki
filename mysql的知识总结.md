@@ -1,3 +1,4 @@
+# mysql 
 ## 索引是什么？
 ### mysql-->底层--》数据结构---》B+Tree 
  * 索引是帮助高效获取数据的数据结构
@@ -49,8 +50,7 @@ snowflake long 数字
 ## mycat 的分库分表
 
 
-
-## 多线程总结
+# 内存
 ## jmm java memory model(java 内存模型)
 基于线程共享的---》堆和方法区
 线程私有的---》虚拟机栈本地方法栈 程序计数器
@@ -73,4 +73,11 @@ java  的内存屏障--》loadload  storestore loadstore storeload
 
 volatile 加的内存屏障 storeload
 DCL 对象不完整问题
+ # 阿里面试问题
+## 并发编程，（线程，future,excutor,锁，fork/join,volatile,信号量，cas(原子性，可见性，顺序一致性),临界区）
+
+java内存模型的内存原理jmm
+1，堆内存，方法区---》线程共享的
+2.线程私有的：虚拟机栈，本地方法栈
+
 
