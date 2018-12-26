@@ -45,3 +45,32 @@ www.cs.usfca.edu/~galles/visualization/BPlusTree.html
 bst.html
 
 snowflake long 数字
+
+## mycat 的分库分表
+
+
+
+## 多线程总结
+## jmm java memory model(java 内存模型)
+基于线程共享的---》堆和方法区
+线程私有的---》虚拟机栈本地方法栈 程序计数器
+
+虚拟机栈-》栈帧： 动态链接，方法返回地址，局部变量表，操作数栈
+
+堆：对象
+
+线程的 工作内存（本地内存）和主内存
+cpu 和    ram main memory(主内存)之间有 高速缓存
+内存和cpu 有三级缓存 l1 ,l2,l3离用户越来越远
+解决缓存一致性问题--》在cpu层面提供了两个解决方法--》总线锁，缓存锁--》汇编指令 Lock
+缓存一致性协议：MESI，嗅探协议，cpu厂商提供的
+  线程对于共享变量修改的可见性问题
+Java 怎么解决的  ：java  的 volatile
+
+概念：指令重排，内存屏障（memory barrier）
+cpu 的内存屏障  --》 load 强制加载store强制更新内存
+java  的内存屏障--》loadload  storestore loadstore storeload  
+
+volatile 加的内存屏障 storeload
+DCL 对象不完整问题
+
