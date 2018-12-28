@@ -101,6 +101,44 @@ ca->购买证书--》域名，子域名
   * 生成随机的对称秘钥（s.pub加密），发送给服务器（s.pub加密的对称秘钥）
   *  服务端根据s.pri进行解密获取到对称加密的随机秘钥  
   * 会话秘钥
+# spring mvc 知识点
+什么是Spring框架，
+Beafactory 和ApplicationContext有什么区别？
+请解释springBean 的生命周期？
+SpringBean 的各种作用域之间有什么区别？
+Spring框架中的单例Beans 是线程安全的么？
+
+
+### 配置阶段 
+* web.xml
+* dispatcherServlet  springmvc的总入口
+* 用于配置初始化参数 classpath:application.xml 配置了无数个bean
+* /* .json
+### 初始化阶段
+* init方法 被web容器调用 如tomcat
+* 加载application.xml内容
+* 扫描相关联的class 根据用户配置的包名去扫描
+* IOC 容器的初始化  说白了，就是map  ,BeanId  实例
+* 依赖注入DI 如果声明的类中定义了成员变量，而且用需要赋值
+* 初始化一个handlermapping  将我们的url 和@controller中的某一个方 
+  法进行一对一的关联。也是一个map
+### 运行阶段
+ * service 方法 dopost/doget 方法
+ * 调用一个doDispatch方法，根据用户请求的url去匹配初始化的handlermapping method
+ * 通过反射机制，动态调用
+ * 通过response 输出 
+
+
+
+## dispatcherservlet -->重写init方法 初始化阶段
+//1 加载配置文件
+//2 扫描所有相关的类
+//3 初始化所有相关class的实例，并且将其保存到IOC容器中
+//4 自动化依赖注入
+//5初始化handlerzmapping
+
+## 运行的阶段 
+ 
 
 
 
